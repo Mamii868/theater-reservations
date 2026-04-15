@@ -13,13 +13,14 @@ public class Reserver {
         System.out.print("Please enter your name: ");
         String userName = scanner.nextLine();
 
-        System.out.println("Enter what date will you be coming (MM/dd/yyyy): ");
+        System.out.print("Enter what date will you be coming (MM/dd/yyyy): ");
         String rawDate = scanner.nextLine();
 
-        System.out.println("Enter how many tickets you would like: ");
+        System.out.print("Enter how many tickets you would like: ");
         int ticketAmount = scanner.nextInt();
 
         LocalDate formattedDate = parseDate(rawDate);
+        displayReservation(userName, formattedDate, ticketAmount);
     }
 
     public static LocalDate parseDate(String rawDate) {
@@ -27,7 +28,9 @@ public class Reserver {
         return LocalDate.parse(rawDate, formatter);
     }
 
-    public static void displayReservation(String userName) {
+    public static void displayReservation(String userName, LocalDate date, int ticketAmount) {
+        String[] nameArray = userName.split(" ");
 
+        System.out.println(ticketAmount + (ticketAmount == 1 ? " ticket" : " tickets") + " reserved for " + date + " under " + nameArray[1] + ", " + nameArray[0]);
     }
 }
